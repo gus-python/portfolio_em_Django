@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfólio Gustavo Souza</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <header class="container my-3">
+        <div class="border text-center py-2 mb-4 rounded" style="background-color: #adb5bd;">
+        <span class="fs-6">⚡ Portfólio desenvolvido em <strong>Django</strong></span>
+        </div>
+    </header>
+
+    <div class="container my-4">
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="display-5 fw-bold text-dark">Portfólio</h1>
+                <p class="text-muted">✉️ E-mail: gustavo.gs@outlook.com.br / gs7781532@gmail.com</p>
+                <p class="text-muted">📞 (11) 9697-53294</p>
+                <hr>
+                <p class="display-6 text-dark mt-4">🔎 Conteúdos SEO</p>
+            </div>
+        </div>
+
+        <div class="list-group shadow-sm">
+            {% regroup projetos by cliente as cliente_list %}
+            
+            {% for cliente in cliente_list %}
+                <a href="{% url 'detalhe_cliente' cliente.grouper %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                    <span class="fs-5 fw-semibold text-dark">📁 {{ cliente.grouper }}</span>
+                    <span class="badge bg-success rounded-pill">Ver Textos</span>
+                </a>
+            {% empty %}
+                <div class="alert alert-warning" role="alert">
+                    Nenhum projeto de SEO cadastrado ainda.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <p class="display-6 text-dark">🐍 Projetos Python</p>
+        
+        {% for marcador in python %}
+            <div class="p-3 mb-3 border rounded shadow-sm bg-white">
+                <h4 class="text-dark mb-2">{{ marcador.titulo }}</h4>
+                <p class="mb-2">
+                    <a href="{{ marcador.codigo }}" target="_blank" class="text-decoration-none fw-bold">
+                        Acessar Github 😸
+                    </a>
+                </p>
+            </div>
+        {% empty %}
+            <p class="text-muted">Nenhum projeto cadastrado ainda.</p>
+        {% endfor %}
+    </div>
+
+    <div class="position-fixed top-50 start-0 translate-middle-y p-2" style="z-index: 99999;">
+        <div class="d-flex flex-column gap-2">
+            
+            <a href="https://www.linkedin.com/in/gustavo-souza-54a040152/" target="_blank" class="btn btn-primary shadow-lg d-flex align-items-center gap-0 py-2 px-2 rounded-end-pill" style="pointer-events: auto;">
+                <span>💻</span>
+                <span class="d-none d-md-inline">LinkedIn</span>
+            </a>
+
+            <a href="{% static 'pdf/curriculo.pdf' %}" target="_blank" class="btn btn-dark shadow-lg 
+            d-flex align-items-center gap-0 py-2 px-2 rounded-end-pill" style="pointer-events: auto;">
+                <span>📄</span>
+                <span class="d-none d-md-inline">Currículo</span>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
